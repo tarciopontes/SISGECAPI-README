@@ -152,6 +152,27 @@ Não grava nada.
 - `pedido_em_aberto` é o número de um pedido do plano que ainda não foi finalizado. Se esse pedido é só a adesão, a troca da primeira parcela cria outro pedido.
 - `lacuna` é true quando falta um número abaixo da maior parcela já lançada no ciclo. `parcelas_faltantes` lista esses números, como `1/4`. Parar em 2/4, com a 3 e a 4 ainda não lançadas, não é lacuna.
 
+## `GET /vipzon/clientes/{cli_codigo}/historico`
+
+Não grava nada. Cliente que não existe responde 404.
+
+A lista vai do mais antigo para o mais recente. Cada compra aparece uma vez por item do pedido. A data é o dia do pedido, em `AAAA-MM-DD`. Não vem quantidade, descrição nem o filtro que acompanhou a troca.
+
+```json
+{
+  "cli_codigo": 1001,
+  "itens": [
+    {"codigo": 1747, "data": "2012-12-29"},
+    {"codigo": 2240, "data": "2021-09-09"},
+    {"codigo": 2479, "data": "2021-09-09"}
+  ]
+}
+```
+
+Entra o purificador associado a um plano VIPZON, a adesão e a troca. O purificador é lido no pedido do NOOB e no pedido do SACI_SZ. Adesão e troca também. No empate de data, o item do SACI_SZ vem antes do NOOB.
+
+Ficam de fora reposição, visita, entrega, filtro, purificador que nenhum plano atende (MILLENIUM, ELITE, PRIME alcalino sem ozônio) e pedido cancelado, devolvido, em aberto ou orçamento. A descrição de cada código está na tabela no fim deste contrato.
+
 ## `POST /vipzon/troca-filtro`
 
 Lança a próxima parcela do plano e o filtro, com a rota.
