@@ -504,3 +504,5 @@ A versão em uso responde no `GET /health`, no campo `versao`.
 | 1.4.2 | 2026-12-04 | Plano TOP lança só o filtro 2367. `2em1` e as duas últimas trocas em 181 não colocam 181 num TOP. |
 | 1.4.3 | 2026-12-07 | Plano PRIME lança só o filtro 2500, sem olhar `2em1`. A adesão responde 409 com `acao: humano` e não grava. |
 | 1.4.4 | 2026-12-09 | Adesão sem parcela aparece como `0/x` no GET. A troca lança a `1/x` pelo plano dessa adesão, mesmo se o pedido da adesão ainda estiver em aberto. |
+
+Cópia pública deste contrato: https://github.com/tarciopontes/SISGECAPI-contrato
