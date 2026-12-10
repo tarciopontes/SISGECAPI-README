@@ -1,6 +1,6 @@
 # SISGECAPI para a Elena
 
-Versão 1.4.4.
+Versão 1.4.5.
 
 Como lançar no SISGEC a troca de filtro do VIPZON. A adesão está desligada: a chamada existe, mas responde para um humano.
 
