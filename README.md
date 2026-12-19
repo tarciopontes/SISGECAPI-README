@@ -51,10 +51,11 @@ O filtro da troca segue a seção "Qual filtro sai". A chamada não pede e não 
 ## Fluxo
 
 1. **Consultar o cliente** (opcional): `GET /vipzon/clientes/{cli_codigo}` mostra os planos, a última parcela e a próxima.
-2. **Troca de filtro**: `POST /vipzon/troca-filtro` com `"simular": false`.
-3. Se vier **409 com `planos`**, o cliente tem mais de um plano. Pergunte qual e repita a chamada com `plano_codigo`.
-4. Se vier **409 de rota lotada**, ofereça outro dia ou turno e repita.
-5. Com **200**, leia `mensagem` para o cliente.
+2. Se `saldo_em_revisao` for `true`, não afirme o saldo e não agende troca. Leia `mensagem` para o cliente, encaminhe o atendimento com o código do cliente, `parcelas_conflitantes` e `pedido_em_aberto`, e pare. A troca desse plano também responde 409.
+3. **Troca de filtro**: `POST /vipzon/troca-filtro` com `"simular": false`.
+4. Se vier **409 com `planos`**, o cliente tem mais de um plano. Pergunte qual e repita a chamada com `plano_codigo`.
+5. Se vier **409 de rota lotada**, ofereça outro dia ou turno e repita.
+6. Com **200**, leia `mensagem` para o cliente.
 
 Para um cliente sem plano, a troca responde para usar a adesão. A adesão, por sua vez, manda o atendimento para um humano.
 
