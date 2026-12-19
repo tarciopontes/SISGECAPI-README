@@ -335,6 +335,7 @@ Os clientes 1001 a 1011 existem só no banco de teste. No SISGEC o `cli_codigo` 
 | 1008 | RAFAEL PEDIDO CANCELADO | DIAMOND 1/4 finalizada; a 2/4 está cancelada | troca | parcela 2/4 de novo, produtos 2480 e 1253 |
 | 1009 | PAULO RUBI DOIS PURIFICADORES | RUBI 1/6, um SOFT STAR e depois um SOFT FIT | troca | parcela 2/6, produtos 2535 e 1253 |
 | 1010 | RITA PLATINUM SO REPOSICAO | PLATINUM 1/8 sem purificador, uma REPOSIÇAO SOFT FIT | troca | parcela 2/8, produtos 2561 e 1253 |
+| 1011 | JOSE DIAMOND SALDO EM REVISAO | DIAMOND até 3/4, depois adesão com 1/4 e 2/4 em aberto | consulta e troca | `saldo_em_revisao: true`; troca 409, `acao: humano` |
 
 ### 1001, próxima parcela
 
