@@ -161,15 +161,15 @@ Não grava nada.
 
 Não grava nada. Cliente que não existe responde 404.
 
-A lista vai do mais antigo para o mais recente. Cada compra aparece uma vez por item do pedido. A data é o dia do pedido, em `AAAA-MM-DD`. Não vem quantidade, descrição nem o filtro que acompanhou a troca.
+A lista vai do mais antigo para o mais recente. Cada compra aparece uma vez por item do pedido. A data é o dia do pedido, em `AAAA-MM-DD`. Cada item traz também o pedido de origem (`pdv_codigo`) e a situação do pedido (`situacao`). Não vem quantidade, descrição nem o filtro que acompanhou a troca.
 
 ```json
 {
   "cli_codigo": 1001,
   "itens": [
-    {"codigo": 1747, "data": "2012-12-29"},
-    {"codigo": 2240, "data": "2021-09-09"},
-    {"codigo": 2479, "data": "2021-09-09"}
+    {"codigo": 1747, "data": "2012-12-29", "pdv_codigo": 100, "situacao": 4},
+    {"codigo": 2240, "data": "2021-09-09", "pdv_codigo": 200, "situacao": 4},
+    {"codigo": 2479, "data": "2021-09-09", "pdv_codigo": 200, "situacao": 4}
   ]
 }
 ```
