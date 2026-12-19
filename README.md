@@ -500,6 +500,7 @@ Nenhum erro grava nada.
 | 409 | `Cliente tem mais de um plano VIPZON. Informe plano_codigo` | `planos`: lista igual à da consulta do cliente | perguntar o plano e repetir com `plano_codigo` |
 | 409 | `O cliente nao tem o plano ...` | | o `plano_codigo` enviado não é do cliente |
 | 409 | `Lacuna no plano ...: foram lancadas 4/4 e faltam 1/4, 2/4 e 3/4. ...` | `motivo`: `lacuna`, `acao`: `humano`, `plano_codigo`, `plano`, `parcelas_lancadas`, `parcelas_faltantes`, `pedido_em_aberto` | repassar para um humano corrigir o lançamento no SISGEC. Também quando o pedido com a lacuna ainda está em aberto |
+| 409 | `Saldo em revisao no plano ...` | `motivo`: `saldo_em_revisao`, `acao`: `humano`, `plano_codigo`, `plano`, `ultima_parcela`, `parcelas_conflitantes`, `pedido_em_aberto`, `mensagem` | não agendar. Dizer ao cliente o texto de `mensagem` e encaminhar com o código do cliente, as parcelas e datas conflitantes e o pedido em aberto. A correção é no SISGEC; só depois de consultar de novo o saldo pode ser informado |
 | 409 | `O numero maximo de trocas foi atingido: parcela 4/4 do plano ...` | | trocas do plano acabaram; a renovação é adesão, que hoje vai para um humano |
 | 409 | `O cliente ja tem o plano ... em andamento (3/4)` | | só volta a aparecer se a adesão for religada |
 | 409 | `Quantidade de Elementos Filtrantes na rota da Manhã excedida!` (ou Purificadores, Assistências, Sábado) | `data_rota`, `turno`, `ocupado`, `maximo` | oferecer outro dia ou turno |
