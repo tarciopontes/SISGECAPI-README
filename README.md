@@ -652,5 +652,6 @@ A versão em uso responde no `GET /health`, no campo `versao`.
 | 1.4.3 | 2026-12-07 | Plano PRIME lança só o filtro 2500, sem olhar `2em1`. A adesão responde 409 com `acao: humano` e não grava. |
 | 1.4.4 | 2026-12-09 | Adesão sem parcela aparece como `0/x` no GET. A troca lança a `1/x` pelo plano dessa adesão, mesmo se o pedido da adesão ainda estiver em aberto. |
 | 1.4.5 | 2026-12-09 | Novo GET do histórico do cliente, só com código e data do pedido. Entram purificador associado ao VIPZON (incluindo PRIME com ozônio), adesão e troca, lidos no NOOB e no SACI_SZ. |
+| 1.4.6 | 2026-12-19 | Se a numeração das trocas volta sem o ciclo anterior ter acabado, o GET marca `saldo_em_revisao` e a troca responde 409 com `acao: humano`. O histórico passa a trazer o pedido e a situação. A Elena não afirma o saldo nem agenda até a equipe corrigir no SISGEC. |
 
 Cópia pública deste contrato: https://github.com/tarciopontes/SISGECAPI-README
