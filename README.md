@@ -316,7 +316,7 @@ Se a chamada ainda mandar `modelo_purificador`, com qualquer texto, a API ignora
 
 ## Casos do banco de teste
 
-Os clientes 1001 a 1010 existem só no banco de teste. No SISGEC o `cli_codigo` é o do cliente real. Os exemplos abaixo são o banco no estado inicial, antes de qualquer lançamento extra. Data e turno dos exemplos: `2026-11-19` e `MANHÃ`. Troque a data por uma entre hoje e hoje + 30 dias, que não seja sábado.
+Os clientes 1001 a 1011 existem só no banco de teste. No SISGEC o `cli_codigo` é o do cliente real. Os exemplos abaixo são o banco no estado inicial, antes de qualquer lançamento extra. Data e turno dos exemplos: `2026-11-19` e `MANHÃ`. Troque a data por uma entre hoje e hoje + 30 dias, que não seja sábado.
 
 | Cliente | Nome | O que o histórico tem | Chamada | Resultado |
 | --- | --- | --- | --- | --- |
