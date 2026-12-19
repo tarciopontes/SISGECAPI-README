@@ -510,7 +510,7 @@ Nenhum erro grava nada.
 | 503 | `API_KEY nao configurada no servidor` | | avisar a TI |
 | 500 | `Erro no programa: ...` | | avisar a TI |
 
-Os textos de `message` vêm sem acento, menos o de lotação da rota, que repete a frase do SISGEC.
+Os textos de `message` vêm sem acento, menos o de lotação da rota, que repete a frase do SISGEC. O campo `mensagem` do saldo em revisão é o texto para o cliente e leva acento.
 
 ## Tempo de resposta
 
