@@ -141,7 +141,10 @@ Não grava nada.
       "proxima_parcela": "4/4",
       "proxima_parcela_codigo": 2482,
       "trocas_esgotadas": false,
-      "pedido_em_aberto": null
+      "pedido_em_aberto": null,
+      "lacuna": false,
+      "parcelas_faltantes": [],
+      "saldo_em_revisao": false
     }
   ]
 }
@@ -149,9 +152,10 @@ Não grava nada.
 
 - `planos` vem vazio quando o cliente não tem VIPZON.
 - `ultima_parcela` é `0/x` quando há adesão e nenhuma parcela. `proxima_parcela` nesse caso é `1/x`, e `proxima_parcela_codigo` é o produto da primeira troca desse plano.
-- `proxima_parcela` é `null` quando as trocas acabaram (`trocas_esgotadas: true`).
+- `proxima_parcela` é `null` quando as trocas acabaram (`trocas_esgotadas: true`) ou quando o saldo está em revisão.
 - `pedido_em_aberto` é o número de um pedido do plano que ainda não foi finalizado. Se esse pedido é só a adesão, a troca da primeira parcela cria outro pedido.
 - `lacuna` é true quando falta um número abaixo da maior parcela já lançada no ciclo. `parcelas_faltantes` lista esses números, como `1/4`. Parar em 2/4, com a 3 e a 4 ainda não lançadas, não é lacuna.
+- `saldo_em_revisao` é true quando a numeração volta, por exemplo de `3/4` para `1/4`, sem o ciclo anterior ter chegado à última parcela, ou quando não dá para saber se houve ciclo novo. A lacuna não cobre esse caso: ela vê número faltando, não parcela gravada com o número errado. Com `saldo_em_revisao: true`, `ultima_parcela` continua sendo o que está gravado, `proxima_parcela` vem `null`, e entram `parcelas_conflitantes` (pedido, data, situação, código e parcela ou adesão) e `mensagem` para o cliente. Não use o histórico só com código e data para decidir sozinha que o `1/4` era o `4/4`.
 
 ## `GET /vipzon/clientes/{cli_codigo}/historico`
 
