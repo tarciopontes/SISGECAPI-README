@@ -519,7 +519,7 @@ Uma chamada leva menos de um segundo. Use timeout de 15 segundos. Se estourar, r
 
 ## Códigos do histórico
 
-Descrição cadastrada no NOOB e no SACI_SZ. Quando o código existe nas duas bases, a descrição é a do NOOB. O GET devolve só o código.
+Descrição cadastrada no NOOB e no SACI_SZ. Quando o código existe nas duas bases, a descrição é a do NOOB. O GET devolve o código, a data, o pedido e a situação.
 
 | Código | Descrição |
 | --- | --- |
