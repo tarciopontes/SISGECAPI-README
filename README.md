@@ -442,6 +442,12 @@ O Paulo tem um SOFT STAR e, depois, um SOFT FIT. A troca não pergunta qual é. 
 
 A Rita não tem purificador no histórico, mas tem uma `REPOSIÇAO SOFT FIT`. A troca não usa essa reposição para escolher o filtro. Resposta parcela `2/8`, itens 2561 e 1253.
 
+### 1011, saldo em revisão
+
+O histórico gravado vai até 3/4 e depois volta para 1/4 com adesão, sem a 4/4 do ciclo anterior. A consulta devolve `ultima_parcela: "2/4"`, `proxima_parcela: null` e `saldo_em_revisao: true`, com as parcelas conflitantes. A troca responde **409**, `motivo: saldo_em_revisao`, `acao: humano`, e não devolve o pedido em aberto. Nada é gravado.
+
+A resposta segura para o cliente é o campo `mensagem`: `Encontrei uma divergência na numeração das trocas do seu plano. Vou encaminhar para nossa equipe conferir o lançamento e confirmar seu saldo antes de agendar outra troca.`
+
 ### Datas, turno e rota lotada
 
 Estes valem para qualquer cliente.
